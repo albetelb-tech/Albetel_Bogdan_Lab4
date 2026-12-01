@@ -1,4 +1,4 @@
-@page
+@page "{id:int?}"
 @model Albetel_Bogdan_Lab2.Pages.Publishers.IndexModel
 <h1>Publishers</h1>
 <p><a asp-page="./Create">Create New</a></p>
@@ -6,11 +6,12 @@
 <table class="table">
     <thead><tr><th scope="col">Publisher Name</th><th scope="col">Actions</th></tr></thead>
     <tbody>
-    @foreach (var item in Model.Items)
+    @foreach (var item in Model.Data.Publishers)
     {
-        <tr>
+        <tr class="@(item.ID == Model.Data.Selected?.ID ? "table-success" : null)">
         <td>@(item.PublisherName)</td>
             <td>
+                <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
                 <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
                 <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
@@ -20,3 +21,27 @@
     </tbody>
 </table>
 </div>
+
+@if (Model.Data.Selected is { } selected)
+{
+    <h2 class="h4">Books: @selected.PublisherName</h2>
+    @if (Model.Data.Books.Count == 0)
+    {
+        <p>No books found.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead><tr><th scope="col">Book Title</th><th scope="col">Author</th></tr></thead>
+            <tbody>
+            @foreach (var book in Model.Data.Books)
+            {
+                <tr>
+                    <td><a asp-page="/Books/Details" asp-route-id="@book.ID">@book.Title</a></td>
+                    <td>@(book.Author?.FullName ?? "—")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+}

@@ -3,16 +3,21 @@
 <h1>Books</h1>
 <p><a asp-page="./Create">Create New</a></p>
 <form method="get" class="mb-3">
+    <input type="hidden" name="sortOrder" value="@Model.CurrentSort" />
+    <label for="searchString" class="form-label">Book title or author name</label>
+    <input type="search" id="searchString" name="searchString" value="@Model.CurrentFilter" />
     <label asp-for="AuthorId" class="form-label">Author</label>
     <select asp-for="AuthorId" asp-items="Model.Authors">
         <option value="">All authors</option>
     </select>
-    <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+    <button type="submit" class="btn btn-secondary btn-sm">Search</button>
     <a asp-page="./Index">Clear</a>
 </form>
 <div class="table-responsive">
 <table class="table">
-    <thead><tr><th scope="col">Book Title</th><th scope="col">Price</th><th scope="col">Publishing Date</th><th scope="col">Author</th><th scope="col">Publisher</th><th scope="col">Categories</th><th scope="col">Actions</th></tr></thead>
+    <thead><tr><th scope="col"><a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort"
+            asp-route-searchString="@Model.CurrentFilter" asp-route-authorId="@Model.AuthorId">Book Title</a></th><th scope="col">Price</th><th scope="col">Publishing Date</th><th scope="col"><a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort"
+            asp-route-searchString="@Model.CurrentFilter" asp-route-authorId="@Model.AuthorId">Author</a></th><th scope="col">Publisher</th><th scope="col">Categories</th><th scope="col">Actions</th></tr></thead>
     <tbody>
     @foreach (var item in Model.Items)
     {
