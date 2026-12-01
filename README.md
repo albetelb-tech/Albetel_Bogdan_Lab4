@@ -1,9 +1,11 @@
-# Laboratorul 2 – Catalog de cărți
+# Laboratorul 3 – Catalog de cărți
 
 Aplicație ASP.NET Core Razor Pages cu Entity Framework Core Code First și SQL Server Express LocalDB.
 Oferă operații de adăugare, afișare, modificare și ștergere pentru cărți, autori și edituri.
 Lista de cărți poate fi filtrată după autor, iar formularele folosesc liste pentru alegerea autorului și a editurii.
-Migrațiile creează schema și adaugă trei edituri și două cărți demonstrative.
+Migrațiile creează schema și adaugă trei edituri și trei cărți demonstrative. Include o carte cu două categorii și o carte nouă cu o categorie.
+
+În **Categories** poți administra categoriile. În formularele **Create** și **Edit** ale unei cărți poți bifa mai multe categorii. Acestea apar în lista de cărți și pe pagina **Details**.
 
 ## Rulare
 

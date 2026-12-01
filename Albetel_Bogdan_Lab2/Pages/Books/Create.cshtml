@@ -28,6 +28,17 @@
         <select asp-for="Item.PublisherID" asp-items="ViewBag.PublisherID" class="form-select"><option value="">—</option></select>
         <span asp-validation-for="Item.PublisherID" class="text-danger"></span>
     </div>
+    <fieldset class="mb-3">
+        <legend class="h5">Categories</legend>
+        @foreach (var category in Model.Categories)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="SelectedCategories"
+                       id="category-@category.CategoryID" value="@category.CategoryID" checked="@category.Assigned" />
+                <label class="form-check-label" for="category-@category.CategoryID">@category.Name</label>
+            </div>
+        }
+    </fieldset>
     <button class="btn btn-primary" type="submit">Save</button>
     <a class="btn btn-link" asp-page="./Index">Back to list</a>
 </form>

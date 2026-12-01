@@ -1,0 +1,9 @@
+@page "{id:int}"
+@model Albetel_Bogdan_Lab2.Pages.Categories.DetailsModel
+<h1>Details category</h1>
+<dl class="row">
+    <dt class="col-sm-3">Category Name</dt>
+    <dd class="col-sm-9">@(Model.Item.CategoryName)</dd>
+</dl>
+<a asp-page="./Edit" asp-route-id="@Model.Item.ID">Edit</a>
+<a asp-page="./Index">Back to list</a>

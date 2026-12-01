@@ -17,7 +17,8 @@ public class IndexModel(Albetel_Bogdan_Lab2Context db) : PageModel
     {
         AuthorId = authorId;
         Authors = new SelectList(await db.Author.OrderBy(x => x.LastName).ToListAsync(), "ID", "FullName", authorId);
-        var books = db.Book.AsNoTracking().Include(x => x.Author).Include(x => x.Publisher).AsQueryable();
+        var books = db.Book.AsNoTracking().Include(x => x.Author).Include(x => x.Publisher)
+            .Include(x => x.BookCategories).ThenInclude(link => link.Category).AsQueryable();
         if (authorId.HasValue)
             books = books.Where(x => x.AuthorID == authorId);
         Items = await books.OrderBy(x => x.Title).ThenBy(x => x.ID).ToListAsync();

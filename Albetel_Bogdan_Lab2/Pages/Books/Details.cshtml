@@ -12,6 +12,11 @@
     <dd class="col-sm-9">@(Model.Item.Author?.FullName ?? "—")</dd>
     <dt class="col-sm-3">Publisher</dt>
     <dd class="col-sm-9">@(Model.Item.Publisher?.PublisherName ?? "—")</dd>
+    <dt class="col-sm-3">Categories</dt>
+    <dd class="col-sm-9">
+        @(Model.Item.BookCategories.Count == 0 ? "—" :
+            string.Join(", ", Model.Item.BookCategories.Select(link => link.Category.CategoryName).Order()))
+    </dd>
 </dl>
 <a asp-page="./Edit" asp-route-id="@Model.Item.ID">Edit</a>
 <a asp-page="./Index">Back to list</a>

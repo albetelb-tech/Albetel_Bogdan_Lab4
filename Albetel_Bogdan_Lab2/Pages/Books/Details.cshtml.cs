@@ -13,7 +13,8 @@ public class DetailsModel(Albetel_Bogdan_Lab2Context db) : PageModel
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        var item = await db.Book.AsNoTracking().Include(x => x.Author).Include(x => x.Publisher).FirstOrDefaultAsync(x => x.ID == id);
+        var item = await db.Book.AsNoTracking().Include(x => x.Author).Include(x => x.Publisher)
+            .Include(x => x.BookCategories).ThenInclude(link => link.Category).FirstOrDefaultAsync(x => x.ID == id);
         if (item is null) return NotFound();
         Item = item;
         return Page();
