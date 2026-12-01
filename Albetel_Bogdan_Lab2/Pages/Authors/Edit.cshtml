@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model Albetel_Bogdan_Lab2.Pages.Authors.EditModel
+<h1>Edit author</h1>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Item.FirstName" class="form-label"></label>
+        <input asp-for="Item.FirstName" class="form-control" />
+        <span asp-validation-for="Item.FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.LastName" class="form-label"></label>
+        <input asp-for="Item.LastName" class="form-control" />
+        <span asp-validation-for="Item.LastName" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-link" asp-page="./Index">Back to list</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model Albetel_Bogdan_Lab2.Pages.Books.DetailsModel
+<h1>Details book</h1>
+<dl class="row">
+    <dt class="col-sm-3">Book Title</dt>
+    <dd class="col-sm-9">@(Model.Item.Title)</dd>
+    <dt class="col-sm-3">Price</dt>
+    <dd class="col-sm-9">@(Model.Item.Price.ToString("F2"))</dd>
+    <dt class="col-sm-3">Publishing Date</dt>
+    <dd class="col-sm-9">@(Model.Item.PublishingDate.ToString("yyyy-MM-dd"))</dd>
+    <dt class="col-sm-3">Author</dt>
+    <dd class="col-sm-9">@(Model.Item.Author?.FullName ?? "—")</dd>
+    <dt class="col-sm-3">Publisher</dt>
+    <dd class="col-sm-9">@(Model.Item.Publisher?.PublisherName ?? "—")</dd>
+</dl>
+<a asp-page="./Edit" asp-route-id="@Model.Item.ID">Edit</a>
+<a asp-page="./Index">Back to list</a>

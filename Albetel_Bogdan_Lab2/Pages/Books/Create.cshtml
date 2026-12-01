@@ -1,0 +1,36 @@
+@page
+@model Albetel_Bogdan_Lab2.Pages.Books.CreateModel
+<h1>Create book</h1>
+<form method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Item.Title" class="form-label"></label>
+        <input asp-for="Item.Title" class="form-control" />
+        <span asp-validation-for="Item.Title" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.Price" class="form-label"></label>
+        <input asp-for="Item.Price" class="form-control" />
+        <span asp-validation-for="Item.Price" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.PublishingDate" class="form-label"></label>
+        <input asp-for="Item.PublishingDate" class="form-control" />
+        <span asp-validation-for="Item.PublishingDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.AuthorID" class="form-label"></label>
+        <select asp-for="Item.AuthorID" asp-items="ViewBag.AuthorID" class="form-select"><option value="">—</option></select>
+        <span asp-validation-for="Item.AuthorID" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Item.PublisherID" class="form-label"></label>
+        <select asp-for="Item.PublisherID" asp-items="ViewBag.PublisherID" class="form-select"><option value="">—</option></select>
+        <span asp-validation-for="Item.PublisherID" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-link" asp-page="./Index">Back to list</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
